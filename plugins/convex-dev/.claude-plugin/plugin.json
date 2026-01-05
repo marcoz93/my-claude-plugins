@@ -1,0 +1,9 @@
+{
+  "name": "convex-dev",
+  "version": "2.0.0",
+  "description": "Comprehensive Convex development toolkit with 10 skills, 4 agents, bundled CLI, and 3000+ lines of knowledge extracted from Convex Chef",
+  "author": {
+    "name": "Convex Chef"
+  },
+  "homepage": "https://github.com/get-convex/chef"
+}
