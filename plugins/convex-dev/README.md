@@ -1,38 +1,69 @@
-# Convex Development Plugin v2.0
+# Convex Development Plugin v3.0
 
-A comprehensive Claude Code plugin for Convex development with bundled CLI and extensive knowledge base.
+Comprehensive Claude Code plugin for Convex development with validation hooks, code review agent, and consolidated knowledge base.
 
 ## Features
 
-- **10 Skills** covering all aspects of Convex development
-- **4 Specialized Agents** for schema design, queries, UI, and expert assistance
+- **5 Skills** covering all Convex development (consolidated from 10)
+- **5 Agents** including code reviewer for best practices
+- **2 Validation Hooks** (post-edit + pre-deploy)
+- **6 Reference Guides** for deep-dive topics
 - **Bundled CLI** (1.4MB) for MCP-independent operation
-- **Deploy Loop Pattern** for iterative development
-- **70KB+ of knowledge** extracted from Convex Chef
+- **Anti-patterns Scanner** script
 
 ## Skills
 
 | Skill | Description |
 |-------|-------------|
-| convex-fundamentals | Functions, validators, schema, indexes, full-text search |
-| convex-queries | Queries, mutations, pagination, optimistic updates |
-| convex-actions | Actions, scheduling, HTTP endpoints, file storage |
-| convex-components | Presence, ProseMirror, Resend components |
-| convex-constraints | Critical limits and restrictions |
-| convex-errors | Error handling, deploy loop, troubleshooting |
-| convex-secrets | Environment variables and API keys |
-| convex-advanced | Optimistic updates, file upload, webhooks |
-| convex-ui | React patterns, hooks, components |
-| convex-mcp | MCP/CLI operations reference |
+| convex-fundamentals | Functions, validators, schema, indexes |
+| convex-patterns | Queries, mutations, actions, components, optimistic updates |
+| convex-production | CI/CD, deploy keys, migrations, deep modules pattern |
+| convex-constraints | System limits and restrictions |
+| convex-ui | React patterns and hooks |
 
 ## Agents
 
 | Agent | Purpose |
 |-------|---------|
-| convex-expert | Primary expert for all Convex tasks with deploy loop |
-| schema-designer | Schema and index design specialist |
+| convex-expert | Primary expert, orchestrates development |
+| schema-designer | Database schema and indexes |
 | query-builder | Query and mutation optimization |
-| ui-creator | React component and hook patterns |
+| ui-creator | React component patterns |
+| code-reviewer | Review code for best practices, security, performance |
+
+## Validation Hooks
+
+| Hook | Trigger | Purpose |
+|------|---------|---------|
+| validate-convex-edit | PostToolUse (Edit/Write) | Check patterns after edits |
+| validate-convex-deploy | PreToolUse (Bash) | Validate before deploy |
+
+**Automatic checks:**
+- `.filter()` without index → warn
+- Unbounded `.collect()` → warn
+- Missing `returns` validator → info
+- Reserved word filenames → block
+- TypeScript errors before deploy → block
+
+## References
+
+Detailed guides in `references/`:
+
+| Reference | Topics |
+|-----------|--------|
+| fundamentals-reference.md | Validators, schema, functions, authentication |
+| patterns-reference.md | Deep modules, CQRS, state machines, error handling |
+| production-reference.md | Deploy keys, CI/CD, migrations, env vars |
+| security-reference.md | Auth, RLS, RBAC, input validation |
+| performance-reference.md | Indexes, pagination, cost optimization |
+| troubleshooting-reference.md | Common errors, debugging, testing |
+
+## Scripts
+
+```bash
+# Run anti-patterns scanner
+python ${CLAUDE_PLUGIN_ROOT}/scripts/anti_patterns_scanner.py ./convex
+```
 
 ## CLI Usage
 
@@ -59,6 +90,14 @@ This plugin is installed at:
 No additional installation required. The CLI is bundled and self-contained.
 
 ## Version History
+
+### v3.0 (2026-01-06)
+- **Consolidated skills:** 10 → 5 for better organization
+- **Added code-reviewer agent:** Review code for best practices
+- **Added validation hooks:** Automatic post-edit + pre-deploy checks
+- **Consolidated references:** 16 docs → 6 organized guides
+- **Added anti-patterns scanner:** Python script for code analysis
+- **Improved structure:** Skills + agents + hooks + references
 
 ### v2.0 (2026-01-05)
 - Added 4 new skills (constraints, errors, secrets, advanced)
